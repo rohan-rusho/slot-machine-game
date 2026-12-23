@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slot Machine Game - Free Online Tool</title>
+<meta name="description" content="A fun slot machine with virtual coins, spin and match symbols.">
+<style>*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f8;color:#1e293b;margin:0;line-height:1.5;color-scheme:light}header{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#ffffff;text-align:center;padding:36px 16px 28px;}header h1{margin:0 0 8px;font-size:28px}header p{margin:0;opacity:.92;max-width:560px;margin-left:auto;margin-right:auto}main{max-width:680px;margin:0 auto;padding:16px}.card{background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;padding:20px;box-shadow:0 1px 4px rgba(0,0,0,.08);margin-bottom:16px}.card h2{margin-top:0;font-size:20px}label{display:block;font-weight:600;margin:14px 0 4px}input[type=number],input[type=text],input[type=date],input[type=time],select,textarea{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px;background:#ffffff;color:#1e293b}textarea{min-height:120px;resize:vertical}button{background:#2563eb;color:#ffffff;border:none;padding:12px 20px;border-radius:8px;font-size:16px;cursor:pointer;width:100%;margin-top:16px}button:hover{background:#1d4ed8}button.secondary{background:#64748b;margin-top:8px}.result{margin-top:16px;background:#eff6ff;border-left:4px solid #2563eb;padding:12px 16px;border-radius:8px}.result .row{display:flex;justify-content:space-between;gap:12px;padding:4px 0}.result .row b{text-align:right}.output{white-space:pre-wrap;word-break:break-word;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:12px;margin-top:12px;min-height:48px}.muted{color:#64748b;font-size:14px}table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}th,td{border:1px solid #e2e8f0;padding:6px 8px;text-align:left}th{background:#f1f5f9}.grid9{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.grid9 button{margin-top:0}.big{font-size:28px;text-align:center;padding:16px 0}footer{text-align:center;color:#64748b;font-size:14px;padding:24px 16px 32px}.swatch{height:60px;border-radius:8px;border:1px solid #e2e8f0;margin-top:12px}.pill{display:inline-block;background:#e0e7ff;color:#3730a3;border-radius:999px;padding:2px 10px;font-size:13px;margin:2px}</style>
+</head>
+<body>
+<header><h1>Slot Machine Game</h1><p>A fun slot machine with virtual coins, spin and match symbols.</p></header>
+<main>
+<div class="card">
+<div class="big" id="reels">🍒 | 🍋 | ⭐</div><button id="goBtn" type="button">Spin (costs 1 coin)</button><div id="coins" class="big">Coins: 20</div><div id="output" class="output">Your result will appear here.</div>
+</div>
+<div class="card"><h2>About this tool</h2><p>A fun slot machine with virtual coins, spin and match symbols.</p><p class="muted">Free tool. Works offline in your browser. No sign-up needed.</p></div>
+</main>
+<footer><p>Slot Machine Game - Built with plain HTML, CSS and JavaScript.</p></footer>
+<script>
+var coins = 20;
+var symbols = ['🍒', '🍋', '⭐', '🔔', '💎', '7️⃣'];
+function generate(){
+  if (coins <= 0) return 'Out of coins. Refresh the page to play again.';
+  coins--;
+  var r = [symbols[Math.floor(Math.random() * symbols.length)], symbols[Math.floor(Math.random() * symbols.length)], symbols[Math.floor(Math.random() * symbols.length)]];
+  document.getElementById('reels').textContent = r.join(' | ');
+  var msg;
+  if (r[0] === r[1] && r[1] === r[2]) { coins += 10; msg = 'JACKPOT! You won 10 coins.'; }
+  else if (r[0] === r[1] || r[1] === r[2] || r[0] === r[2]) { coins += 2; msg = 'Two of a kind. You won 2 coins.'; }
+  else msg = 'No match. Try again.';
+  document.getElementById('coins').textContent = 'Coins: ' + coins;
+  return msg;
+}
+function run(){ document.getElementById('output').textContent = generate(); }
+document.getElementById('goBtn').addEventListener('click', run);
+globalThis.__tool = { kind: 'generator', subtype: 'slot-machine', generate: generate };
+</script>
+</body>
+</html>
